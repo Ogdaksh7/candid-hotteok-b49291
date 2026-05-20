@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Navin's Orthodontic & Dental Clinic</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <meta name="theme-color" content="#FAFBFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1118" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --card-bg: #FFFFFF;
+      --border-color: #E2EAF2;
+      --coral: #2575C0;
+      --coral-light: #EDF5FC;
+      --coral-mid: #6BA4D8;
+      --teal: #E5A822;
+      --teal-light: #FDF6E8;
+      --teal-dark: #B8861B;
+      --amber: #EF9F27;
+      --amber-light: #FAEEDA;
+      --purple: #534AB7;
+      --purple-light: #EEEDFE;
+      --pink: #D4537E;
+      --pink-light: #FBEAF0;
+      --blue: #378ADD;
+      --blue-light: #E6F1FB;
+      --ink: #1A1A1A;
+      --muted: #6B6B6B;
+      --bg: #FAFBFF;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0A1118;
+        --card-bg: #121E2A;
+        --border-color: #1F3042;
+        --ink: #EAF0F6;
+        --muted: #8F9EAB;
+
+        --coral-light: rgba(37, 117, 192, 0.2);
+        --teal-light: rgba(229, 168, 34, 0.2);
+        --amber-light: rgba(229, 168, 34, 0.2);
+        --purple-light: rgba(83, 74, 183, 0.2);
+        --pink-light: rgba(212, 83, 126, 0.2);
+        --blue-light: rgba(37, 117, 192, 0.2);
+      }
+    }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      /* ═══ Custom Cursor Dot ═══ */
+      .cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 99999;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #2575C0;
+        /* orange */
+        pointer-events: none;
+        transform: translate(-50%, -50%) scale(1);
+        transition: width 0.25s cubic-bezier(.4, 0, .2, 1),
+          height 0.25s cubic-bezier(.4, 0, .2, 1),
+          background 0.25s ease,
+          box-shadow 0.25s ease,
+          opacity 0.2s ease;
+        mix-blend-mode: normal;
+        box-shadow: 0 0 12px rgba(37, 117, 192, 0.45);
+        will-change: transform;
+      }
+
+      .cursor-dot.hovering {
+        width: 32px;
+        height: 32px;
+        box-shadow: 0 0 24px var(--cursor-glow, rgba(37, 117, 192, 0.55));
+      }
+
+      .cursor-dot.hidden {
+        opacity: 0;
+      }
+
+      /* ═══ Hover color-fill overlay for interactive elements ═══ */
+      .cursor-target {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cursor-target::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--hover-fill, rgba(37, 117, 192, 0.08));
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .cursor-target.cursor-active::after {
+        opacity: 1;
+      }
+
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: 'Syne', sans-serif;
+      }
+
+      .page {
+        display: none;
+        animation: fadeIn 0.35s ease;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.1rem 6%;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 200;
+        border-bottom: 1.5px solid var(--border-color);
+      }
+
+      .logo {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.5px;
+        cursor: pointer;
+      }
+
+      .logo span {
+        color: var(--coral);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.2rem;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 500;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        padding: 0.45rem 1rem;
+        border-radius: 50px;
+        transition: color 0.2s, background 0.2s;
+      }
+
+      .nav-links button:hover {
+        color: var(--coral);
+        background: var(--coral-light);
+      }
+
+      .nav-links button.active-nav {
+        color: var(--coral);
+        font-weight: 600;
+      }
+
+      .nav-cta {
+        background: var(--coral) !important;
+        color: white !important;
+        font-weight: 600 !important;
+      }
+
+      .nav-cta:hover {
+        background: #1C5A96 !important;
+      }
+
+      .nav-cta.active-nav {
+        background: #1C5A96 !important;
+        color: white !important;
+      }
+
+      .page-banner {
+        padding: 3.5rem 6% 2.5rem;
+        background: linear-gradient(130deg, var(--coral-light) 0%, var(--bg) 55%);
+        border-bottom: 1.5px solid var(--border-color);
+      }
+
+      .page-banner .bc {
+        font-size: 0.75rem;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .page-banner h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+      }
+
+      .page-banner h1 span {
+        color: var(--coral);
+      }
+
+      .page-banner p {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 520px;
+        margin-top: 0.7rem;
+        line-height: 1.65;
+      }
+
+      .section {
+        padding: 4rem 6%;
+      }
+
+      .slabel {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--coral);
+        margin-bottom: 0.6rem;
+      }
+
+      .stitle {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        letter-spacing: -1px;
+        line-height: 1.1;
+        margin-bottom: 2.5rem;
+      }
+
+      .btn-primary {
+        background: var(--coral);
+        color: white;
+        padding: 0.8rem 1.8rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s, transform 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary:hover {
+        background: #1C5A96;
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--ink);
+        padding: 0.8rem 1.8rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        border: 2px solid #C2D1DF;
+        cursor: pointer;
+        font-family: inherit;
+        transition: border-color 0.2s, transform 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--coral);
+        transform: translateY(-2px);
+      }
+
+      .btn-white {
+        background: var(--card-bg);
+        color: var(--coral);
+        border: none;
+        border-radius: 50px;
+        padding: 0.85rem 2rem;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.15s, box-shadow 0.2s;
+        flex-shrink: 0;
+      }
+
+      .btn-white:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* HOME */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: center;
+        padding: 5rem 6% 4rem;
+        min-height: 50vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero>div:not(.hero-carousel) {
+        max-width: 700px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-carousel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .hero-carousel::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #FAFBFF 0%, rgba(250, 251, 255, 0.85) 45%, rgba(250, 251, 255, 0.2) 100%);
+      }
+
+      .hc-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        animation: hcFade 15s infinite;
+      }
+
+      .hc-slide:nth-child(1) {
+        animation-delay: 0s;
+        background-image: url('image/clinic1.png');
+      }
+
+      .hc-slide:nth-child(2) {
+        animation-delay: 5s;
+        background-image: url('image/clinic2.jpg');
+      }
+
+      .hc-slide:nth-child(3) {
+        animation-delay: 10s;
+        background-image: url('image/clinic3.png');
+      }
+
+      @keyframes hcFade {
+        0% {
+          opacity: 0;
+          transform: scale(1);
+        }
+
+        6.66% {
+          opacity: 1;
+        }
+
+        33.33% {
+          opacity: 1;
+        }
+
+        40% {
+          opacity: 0;
+          transform: scale(1.05);
+        }
+
+        100% {
+          opacity: 0;
+          transform: scale(1);
+        }
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--teal-light);
+        color: var(--teal-dark);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.38rem 1rem;
+        border-radius: 50px;
+        margin-bottom: 1.4rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .hero-tag::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+        display: inline-block;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 5vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin-bottom: 1.4rem;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: var(--coral);
+        position: relative;
+      }
+
+      .hero h1 em::after {
+        content: '';
+        position: absolute;
+        bottom: 4px;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--coral-mid);
+        border-radius: 2px;
+        opacity: 0.45;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 440px;
+        margin-bottom: 1.8rem;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-blob {
+        width: 420px;
+        height: 420px;
+        background: var(--coral-light);
+        border-radius: 60% 40% 55% 45%/50% 60% 40% 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: blobmorph 7s ease-in-out infinite alternate;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
+      }
+
+      .hero-blob img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+
+      @keyframes blobmorph {
+        0% {
+          border-radius: 60% 40% 55% 45%/50% 60% 40% 50%
+        }
+
+        50% {
+          border-radius: 40% 60% 45% 55%/60% 40% 60% 40%
+        }
+
+        100% {
+          border-radius: 55% 45% 60% 40%/40% 55% 50% 60%
+        }
+      }
+
+      .hero-tooth {
+        font-size: 7.5rem;
+        animation: float 4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.10));
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(0) rotate(-5deg)
+        }
+
+        to {
+          transform: translateY(-16px) rotate(5deg)
+        }
+      }
+
+      .badge-floating {
+        position: absolute;
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 0.65rem 1rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .b1 {
+        top: 20px;
+        right: -20px;
+        color: var(--teal-dark)
+      }
+
+      .b2 {
+        bottom: 40px;
+        left: -20px;
+        color: var(--purple)
+      }
+
+      .b3 {
+        top: 50%;
+        right: -40px;
+        color: var(--amber)
+      }
+
+      .bdot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: #E8DDD5;
+        border-top: 1.5px solid #E8DDD5;
+        border-bottom: 1.5px solid #E8DDD5;
+      }
+
+      .stat-item {
+        background: var(--bg);
+        padding: 1.75rem;
+        text-align: center;
+      }
+
+      .stat-num {
+        font-family: 'Syne', sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--coral);
+        line-height: 1;
+        margin-bottom: 0.35rem;
+      }
+
+      .stat-label {
+        font-size: 0.82rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .home-svc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .h-svc {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 0;
+        border: 1.5px solid var(--border-color);
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(.2, .8, .3, 1), box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .h-svc:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+        border-color: transparent;
+      }
+
+      /* coloured header band replacing the thin top line */
+      .h-svc::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 0;
+      }
+
+      /* large gradient banner area at top of each card */
+      .svc-banner {
+        width: 100%;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .svc-banner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: inherit;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .h-svc:hover .svc-banner::after {
+        opacity: 0.08;
+      }
+
+      /* decorative circle behind icon */
+      .svc-banner-circle {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.1rem;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(4px);
+        transition: transform 0.3s cubic-bezier(.2, .8, .3, 1);
+      }
+
+      .h-svc:hover .svc-banner-circle {
+        transform: scale(1.12) rotate(-4deg);
+      }
+
+      /* subtle floating orb decoration */
+      .svc-banner-orb {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        bottom: -30px;
+        right: -20px;
+        pointer-events: none;
+      }
+
+      .svc-banner-orb2 {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.10);
+        top: -15px;
+        left: 20px;
+        pointer-events: none;
+      }
+
+      /* banner gradient colours per card type */
+      .cc .svc-banner {
+        background: linear-gradient(135deg, #D85A30 0%, #F0997B 100%);
+      }
+
+      .ct .svc-banner {
+        background: linear-gradient(135deg, #1D9E75 0%, #4ECBA0 100%);
+      }
+
+      .ca .svc-banner {
+        background: linear-gradient(135deg, #EF9F27 0%, #F7C96E 100%);
+      }
+
+      .cp .svc-banner {
+        background: linear-gradient(135deg, #534AB7 0%, #8B84D7 100%);
+      }
+
+      .cpk .svc-banner {
+        background: linear-gradient(135deg, #D4537E 0%, #EE8BAD 100%);
+      }
+
+      .cb .svc-banner {
+        background: linear-gradient(135deg, #378ADD 0%, #7DBAF0 100%);
+      }
+
+      /* pill tag in top-right of banner */
+      .svc-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50px;
+        padding: 0.22rem 0.7rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* card body */
+      .svc-body {
+        padding: 1.5rem 1.6rem 1.75rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .h-svc h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 0.55rem;
+        letter-spacing: -0.4px;
+        line-height: 1.25;
+      }
+
+      .h-svc p {
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.65;
+        flex: 1;
+      }
+
+      /* arrow link at bottom */
+      .svc-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-top: 1.1rem;
+        transition: gap 0.2s;
+      }
+
+      .cc .svc-arrow {
+        color: var(--coral);
+      }
+
+      .ct .svc-arrow {
+        color: var(--teal);
+      }
+
+      .ca .svc-arrow {
+        color: var(--amber);
+      }
+
+      .cp .svc-arrow {
+        color: var(--purple);
+      }
+
+      .cpk .svc-arrow {
+        color: var(--pink);
+      }
+
+      .cb .svc-arrow {
+        color: var(--blue);
+      }
+
+      .h-svc:hover .svc-arrow {
+        gap: 0.6rem;
+      }
+
+      /* remove old icon classes (now inside banner) */
+      .svc-icon {
+        display: none;
+      }
+
+      .ic,
+      .it,
+      .ia,
+      .ip,
+      .ipk,
+      .ib {
+        background: none;
+      }
+
+      .why-s {
+        padding: 4rem 6%;
+        background: var(--ink);
+        color: white;
+      }
+
+      .why-s .slabel {
+        color: var(--amber)
+      }
+
+      .why-s .stitle {
+        color: white
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+
+      .why-c {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        padding: 1.75rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        transition: background 0.2s;
+      }
+
+      .why-c:hover {
+        background: rgba(255, 255, 255, 0.09)
+      }
+
+      .why-n {
+        font-family: 'Syne', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.10);
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      .why-c h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.4rem;
+      }
+
+      .why-c p {
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.6;
+      }
+
+      /* SERVICES */
+      .svc-full-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .svc-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1.5px solid var(--border-color);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .svc-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08)
+      }
+
+      .svc-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        z-index: 2
+      }
+
+      .svc-img-wrap {
+        height: 180px;
+        margin: -2rem -2rem 0 -2rem;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .svc-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .svc-card:hover .svc-img-wrap img {
+        transform: scale(1.08);
+      }
+
+      .svc-card .svc-icon {
+        position: relative;
+        z-index: 2;
+        margin: -27px 0 1rem 0;
+        border: 3px solid white;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        width: 54px;
+        height: 54px;
+        font-size: 1.6rem;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .svc-card:hover .svc-icon {
+        transform: scale(1.15) rotate(5deg);
+      }
+
+      .svc-card h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+        letter-spacing: -0.3px
+      }
+
+      .svc-card>p {
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.65;
+        margin-bottom: 1.1rem;
+        flex-grow: 1
+      }
+
+      .svc-ul {
+        list-style: none;
+        margin-bottom: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem
+      }
+
+      .svc-ul li {
+        font-size: 0.81rem;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem
+      }
+
+      .svc-ul li::before {
+        content: '✓';
+        font-weight: 700;
+        font-size: 0.75rem;
+        color: var(--teal);
+        flex-shrink: 0
+      }
+
+      .svc-price {
+        font-weight: 700;
+        font-size: 0.88rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto
+      }
+
+      .svc-price .fr {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--muted);
+        margin-right: 2px
+      }
+
+      .svc-cta {
+        margin: 0 6% 4rem;
+        padding: 2.5rem 3rem;
+        background: var(--coral);
+        border-radius: 24px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem
+      }
+
+      .svc-cta h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: -0.5px
+      }
+
+      .svc-cta p {
+        font-size: 0.88rem;
+        opacity: 0.85;
+        margin-top: 0.35rem
+      }
+
+      /* TEAM */
+      .team-grid2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem
+      }
+
+      .tm-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1.5px solid var(--border-color);
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+        transition: transform 0.2s, box-shadow 0.2s
+      }
+
+      .tm-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.07)
+      }
+
+      .tm-av {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: 1.3rem
+      }
+
+      .tm-card h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem
+      }
+
+      .tm-role {
+        font-size: 0.83rem;
+        color: var(--muted);
+        margin-bottom: 0.5rem
+      }
+
+      .tm-badge {
+        display: inline-block;
+        font-size: 0.73rem;
+        font-weight: 600;
+        padding: 0.22rem 0.7rem;
+        border-radius: 50px;
+        margin-bottom: 0.7rem
+      }
+
+      .tm-bio {
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.65
+      }
+
+      .tm-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.7rem
+      }
+
+      .tm-tag {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 50px;
+        background: #F5F0EB;
+        color: var(--muted)
+      }
+
+      /* REVIEWS */
+      .rev-summary {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 3rem;
+        align-items: center;
+        padding: 3rem 6%;
+        background: var(--card-bg);
+        border-bottom: 1.5px solid var(--border-color)
+      }
+
+      .rat-big .num {
+        font-family: 'Syne', sans-serif;
+        font-size: 5rem;
+        font-weight: 800;
+        color: var(--coral);
+        line-height: 1
+      }
+
+      .rat-big .strs {
+        font-size: 1.5rem;
+        color: var(--amber);
+        letter-spacing: 4px;
+        margin: 0.25rem 0
+      }
+
+      .rat-big .cnt {
+        font-size: 0.82rem;
+        color: var(--muted)
+      }
+
+      .bar-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-width: 380px
+      }
+
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.82rem
+      }
+
+      .bar-row .lbl {
+        width: 20px;
+        text-align: right;
+        color: var(--muted);
+        flex-shrink: 0
+      }
+
+      .bar-track {
+        flex: 1;
+        height: 8px;
+        background: var(--border-color);
+        border-radius: 4px;
+        overflow: hidden
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: var(--amber);
+        border-radius: 4px
+      }
+
+      .bar-row .pct {
+        width: 30px;
+        color: var(--muted);
+        flex-shrink: 0
+      }
+
+      .rev-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem
+      }
+
+      .testi {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.75rem;
+        border: 1.5px solid var(--border-color);
+        transition: transform 0.2s
+      }
+
+      .testi:hover {
+        transform: translateY(-3px)
+      }
+
+      .stars {
+        color: var(--amber);
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.85rem
+      }
+
+      .testi blockquote {
+        font-size: 0.87rem;
+        color: var(--muted);
+        line-height: 1.65;
+        font-style: italic;
+        margin-bottom: 1.2rem
+      }
+
+      .tauth {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem
+      }
+
+      .av {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.78rem;
+        flex-shrink: 0
+      }
+
+      .ac {
+        background: var(--coral-light);
+        color: #993C1D
+      }
+
+      .at {
+        background: var(--teal-light);
+        color: var(--teal-dark)
+      }
+
+      .ap {
+        background: var(--purple-light);
+        color: #3C3489
+      }
+
+      .aa {
+        background: var(--amber-light);
+        color: #633806
+      }
+
+      .ab {
+        background: var(--blue-light);
+        color: #0C447C
+      }
+
+      .apk {
+        background: var(--pink-light);
+        color: #72243E
+      }
+
+      .tauth strong {
+        font-size: 0.87rem;
+        font-weight: 600;
+        display: block;
+        color: var(--ink)
+      }
+
+      .tauth span {
+        font-size: 0.75rem;
+        color: var(--muted)
+      }
+
+      .tauth-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 0.1rem;
+      }
+
+      .tauth-meta .rev-count {
+        color: var(--muted);
+      }
+
+      .tauth-meta .rev-dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .tauth-meta .rev-time {
+        color: var(--muted);
+      }
+
+      .google-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #4285F4;
+        margin-left: auto;
+      }
+
+      .google-badge svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* ═══ Map & CTA Section ═══ */
+      .map-cta-section {
+        padding: 0 6% 4rem;
+      }
+
+      .map-cta-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 2rem;
+        align-items: stretch;
+      }
+
+      .map-wrap {
+        border-radius: 24px;
+        overflow: hidden;
+        border: 2px solid var(--border-color);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        min-height: 350px;
+        position: relative;
+      }
+
+      .map-wrap iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+        border: none;
+        display: block;
+      }
+
+      .map-overlay-btn {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        background: var(--card-bg);
+        border: none;
+        border-radius: 50px;
+        padding: 0.65rem 1.3rem;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--coral);
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: transform 0.15s, box-shadow 0.2s;
+        z-index: 10;
+      }
+
+      .map-overlay-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .cta-contact-card {
+        background: linear-gradient(145deg, #1A1A1A 0%, #2D2D2D 100%);
+        border-radius: 24px;
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-contact-card::before {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(216, 90, 48, 0.08);
+        top: -60px;
+        right: -60px;
+        pointer-events: none;
+      }
+
+      .cta-contact-card::after {
+        content: '';
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: rgba(29, 158, 117, 0.06);
+        bottom: -40px;
+        left: -40px;
+        pointer-events: none;
+      }
+
+      .cta-contact-card .cta-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--coral-mid);
+        margin-bottom: 0.6rem;
+      }
+
+      .cta-contact-card h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: white;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+        margin-bottom: 0.6rem;
+      }
+
+      .cta-contact-card .cta-sub {
+        font-size: 0.86rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+
+      .cta-btns-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .cta-btn-wa {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: #25D366;
+        color: white;
+        border: none;
+        border-radius: 16px;
+        padding: 1rem 1.5rem;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.2s;
+        text-decoration: none;
+      }
+
+      .cta-btn-wa:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+      }
+
+      .cta-btn-wa .cta-btn-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+
+      .cta-btn-wa .cta-btn-text {
+        text-align: left;
+      }
+
+      .cta-btn-wa .cta-btn-text span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 500;
+        opacity: 0.8;
+      }
+
+      .cta-btn-phone {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        color: white;
+        border-radius: 16px;
+        padding: 1rem 1.5rem;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s, background 0.2s;
+        text-decoration: none;
+      }
+
+      .cta-btn-phone:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.13);
+      }
+
+      .cta-btn-phone .cta-btn-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(216, 90, 48, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+
+      .cta-btn-phone .cta-btn-text {
+        text-align: left;
+      }
+
+      .cta-btn-phone .cta-btn-text span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .cta-hours-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 1.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50px;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .cta-hours-badge .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #25D366;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+
+      @media(max-width:900px) {
+        .map-cta-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* BOOK */
+      .book-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 3rem;
+        padding: 3rem 6% 5rem;
+        align-items: start
+      }
+
+      .book-info {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1.5px solid var(--border-color);
+        position: sticky;
+        top: 90px
+      }
+
+      .book-info h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem
+      }
+
+      .info-r {
+        display: flex;
+        gap: 0.85rem;
+        align-items: flex-start;
+        margin-bottom: 1.2rem
+      }
+
+      .info-ico {
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        margin-top: 0.1rem
+      }
+
+      .info-r strong {
+        font-size: 0.88rem;
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.12rem
+      }
+
+      .info-r p {
+        font-size: 0.81rem;
+        color: var(--muted);
+        line-height: 1.55
+      }
+
+      .wa-info {
+        background: var(--teal-light);
+        border-radius: 14px;
+        padding: 1rem 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 1.5rem
+      }
+
+      .wa-info strong {
+        font-size: 0.87rem;
+        display: block;
+        color: var(--teal-dark)
+      }
+
+      .wa-info span {
+        font-size: 0.79rem;
+        color: var(--teal)
+      }
+
+      .book-form {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2.5rem;
+        border: 1.5px solid var(--border-color)
+      }
+
+      .book-form h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.75rem
+      }
+
+      .fg {
+        display: grid;
+        gap: 1.1rem
+      }
+
+      .fr2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem
+      }
+
+      .ff {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem
+      }
+
+      .ff label {
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: var(--ink)
+      }
+
+      .ff input,
+      .ff select,
+      .ff textarea {
+        background: var(--bg);
+        border: 1.5px solid #E8DDD5;
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-family: inherit;
+        outline: none;
+        width: 100%;
+        transition: border-color 0.2s, background 0.2s
+      }
+
+      .ff input:focus,
+      .ff select:focus,
+      .ff textarea:focus {
+        border-color: var(--coral);
+        background: white
+      }
+
+      .ff textarea {
+        resize: vertical;
+        min-height: 80px
+      }
+
+      .btn-wa {
+        background: var(--coral);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 1rem 2.5rem;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        transition: background 0.2s, transform 0.15s
+      }
+
+      .btn-wa:hover {
+        background: #1C5A96;
+        transform: translateY(-2px)
+      }
+
+      .wa-err {
+        display: none;
+        margin-top: 0.75rem;
+        font-size: 0.81rem;
+        text-align: center;
+        background: #FAFBFF;
+        border-radius: 8px;
+        padding: 0.5rem 0.85rem;
+        color: #993C1D;
+        font-weight: 500
+      }
+
+      /* FOOTER */
+      footer {
+        background: #111;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 3rem 6% 2rem;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 2.5rem
+      }
+
+      footer .logo {
+        color: white;
+        font-size: 1.25rem;
+        margin-bottom: 0.6rem;
+        display: block;
+        cursor: pointer
+      }
+
+      footer .logo span {
+        color: var(--coral)
+      }
+
+      footer>div>p {
+        font-size: 0.82rem;
+        line-height: 1.65;
+        max-width: 200px
+      }
+
+      footer h4 {
+        font-family: 'Syne', sans-serif;
+        font-size: 0.87rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.85rem
+      }
+
+      footer ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem
+      }
+
+      footer ul li button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.82rem;
+        font-family: inherit;
+        transition: color 0.2s;
+        padding: 0
+      }
+
+      footer ul li button:hover {
+        color: var(--coral)
+      }
+
+      .foot-btm {
+        background: #111;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+        padding: 1.1rem 6%;
+        font-size: 0.77rem;
+        color: rgba(255, 255, 255, 0.3)
+      }
+
+      @media(max-width:900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          text-align: center
+        }
+
+        .hero p {
+          margin: 0 auto 1.8rem
+        }
+
+        .hero-btns {
+          justify-content: center
+        }
+
+        .hero-visual {
+          display: none
+        }
+
+        .stats-strip,
+        .home-svc-grid,
+        .svc-full-grid,
+        .why-grid,
+        .team-grid2,
+        .rev-grid {
+          grid-template-columns: 1fr
+        }
+
+        .rev-summary {
+          grid-template-columns: 1fr
+        }
+
+        .book-layout {
+          grid-template-columns: 1fr
+        }
+
+        .book-info {
+          position: static
+        }
+
+        footer {
+          grid-template-columns: 1fr 1fr
+        }
+
+        .svc-cta {
+          flex-direction: column;
+          text-align: center
+        }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo" onclick="nav('home')" style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="18" fill="#FAFBFF" />
+        <path
+          d="M18 6C14 6 10 9 10 13c0 2 .5 3.5 1.2 5.5C12 21.5 12.5 25 13 28c.3 1.5 1.2 2 2 2 .8 0 1.5-.7 2-2l1-4 1 4c.5 1.3 1.2 2 2 2 .8 0 1.7-.5 2-2 .5-3 1-6.5 1.8-9.5C25.5 16.5 26 15 26 13c0-4-4-7-8-7z"
+          fill="#D85A30" />
+        <path d="M14 13c0-2 1.8-3.5 4-3.5S22 11 22 13" stroke="white" stroke-width="1.2" stroke-linecap="round"
+          fill="none" />
+      </svg>
+      <span
+        style="font-family:Syne,sans-serif;font-weight:800;font-size:1.3rem;color:#1A1A1A;letter-spacing:-0.5px;">Dr.Navin<span
+          style="color:#D85A30">Dental</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><button id="nb-home" onclick="nav('home')">Home</button></li>
+      <li><button id="nb-services" onclick="nav('services')">Services</button></li>
+      <li><button id="nb-team" onclick="nav('team')">Our Team</button></li>
+      <li><button id="nb-reviews" onclick="nav('reviews')">Reviews</button></li>
+      <li><button id="nb-book" class="nav-cta" onclick="nav('book')">Book Now</button></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HOME ══ -->
+  <div id="pg-home" class="page">
+    <section class="hero">
+      <div class="hero-carousel">
+        <div class="hc-slide"></div>
+        <div class="hc-slide"></div>
+        <div class="hc-slide"></div>
+      </div>
+      <div>
+        <div class="hero-tag">Ulhasnagar's Best Orthodontist</div>
+        <h1>Your <em>Perfect</em><br>Smile Is Our<br>Passion</h1>
+        <p>Expert orthodontic &amp; dental care in Ulhasnagar. Specialising in braces, clear aligners and smile
+          makeovers for children, teens and adults.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="nav('book')">Book Appointment →</button>
+          <button class="btn-secondary" onclick="nav('services')">Explore Services</button>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section class="section">
+      <div class="slabel">What We Offer</div>
+      <h2 class="stitle">Complete Care for Every Smile</h2>
+      <div class="home-svc-grid">
+        <div class="h-svc cc reveal" onclick="nav('services')">
+          <div class="svc-banner">
+            <div class="svc-banner-orb"></div>
+            <div class="svc-banner-orb2"></div>
+            <div class="svc-banner-circle">🦷</div>
+            <div class="svc-tag">Consultation</div>
+          </div>
+          <div class="svc-body">
+            <h3>Orthodontic Consultation</h3>
+            <p>Expert assessment and customised treatment planning for braces, aligners and bite correction.</p>
+            <span class="svc-arrow">Learn more →</span>
+          </div>
+        </div>
+        <div class="h-svc ct reveal" onclick="nav('services')">
+          <div class="svc-banner">
+            <div class="svc-banner-orb"></div>
+            <div class="svc-banner-orb2"></div>
+            <div class="svc-banner-circle">✨</div>
+            <div class="svc-tag">Invisalign</div>
+          </div>
+          <div class="svc-body">
+            <h3>Clear Aligners</h3>
+            <p>Invisible, removable aligners including Invisalign for a discreet and comfortable smile journey.</p>
+            <span class="svc-arrow">Learn more →</span>
+          </div>
+        </div>
+        <div class="h-svc ca reveal" onclick="nav('services')">
+          <div class="svc-banner">
+            <div class="svc-banner-orb"></div>
+            <div class="svc-banner-orb2"></div>
+            <div class="svc-banner-circle">😁</div>
+            <div class="svc-tag">Advanced</div>
+          </div>
+          <div class="svc-body">
+            <h3>Damon System Braces</h3>
+            <p>Advanced self-ligating braces for faster, more comfortable orthodontic treatment.</p>
+            <span class="svc-arrow">Learn more →</span>
+          </div>
+        </div>
+        <div class="h-svc cp reveal" onclick="nav('services')">
+          <div class="svc-banner">
+            <div class="svc-banner-orb"></div>
+            <div class="svc-banner-orb2"></div>
+            <div class="svc-banner-circle">🔧</div>
+            <div class="svc-tag">All Ages</div>
+          </div>
+          <div class="svc-body">
+            <h3>Metal &amp; Ceramic Braces</h3>
+            <p>Reliable, precise braces solutions for children, teens and adults at any age.</p>
+            <span class="svc-arrow">Learn more →</span>
+          </div>
+        </div>
+        <div class="h-svc cpk reveal" onclick="nav('services')">
+          <div class="svc-banner">
+            <div class="svc-banner-orb"></div>
+            <div class="svc-banner-orb2"></div>
+            <div class="svc-banner-circle">🛡️</div>
+            <div class="svc-tag">Corrective</div>
+          </div>
+          <div class="svc-body">
+            <h3>Jaw Orthopedics</h3>
+            <p>Corrective treatments for jaw alignment issues and bite problems for lasting results.</p>
+            <span class="svc-arrow">Learn more →</span>
+          </div>
+        </div>
+        <div class="h-svc cb reveal" onclick="nav('services')">
+          <div class="svc-banner">
+            <div class="svc-banner-orb"></div>
+            <div class="svc-banner-orb2"></div>
+            <div class="svc-banner-circle">💎</div>
+            <div class="svc-tag">Restorative</div>
+          </div>
+          <div class="svc-body">
+            <h3>Dental Restoration</h3>
+            <p>Restorative treatments including examinations and aesthetic dental restoration solutions.</p>
+            <span class="svc-arrow">Learn more →</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem"><button class="btn-primary" onclick="nav('services')">View All
+          Services →</button></div>
+    </section>
+
+    <section class="why-s">
+      <div class="slabel">Why Dr. Navin's Clinic</div>
+      <h2 class="stitle">The Dr. Navin Difference</h2>
+      <div class="why-grid">
+        <div class="why-c reveal">
+          <div class="why-n">01</div>
+          <div>
+            <h3>Personalised Treatment Plans</h3>
+            <p>Every smile is unique — Dr. Navin crafts customised solutions tailored to your specific needs and goals.
+            </p>
+          </div>
+        </div>
+        <div class="why-c reveal">
+          <div class="why-n">02</div>
+          <div>
+            <h3>Latest Orthodontic Innovations</h3>
+            <p>From Damon System to Invisalign — we use the most advanced techniques for the best outcomes.</p>
+          </div>
+        </div>
+        <div class="why-c reveal">
+          <div class="why-n">03</div>
+          <div>
+            <h3>All Ages Welcome</h3>
+            <p>Comprehensive orthodontic solutions for children, teens and adults — no matter your stage of life.</p>
+          </div>
+        </div>
+        <div class="why-c reveal">
+          <div class="why-n">04</div>
+          <div>
+            <h3>Comfortable &amp; Patient-Friendly</h3>
+            <p>A calm, welcoming environment designed to put even the most anxious patients fully at ease.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#FFF5F0">
+      <div class="slabel">Patient Stories</div>
+      <h2 class="stitle">Real Smiles, Real Stories</h2>
+      <div class="rev-grid">
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"I had an exceptional experience with Dr. Navin as my dentist. His extensive experience and
+            in-depth knowledge of dentistry are truly remarkable. He takes the time to explain every detail with great
+            clarity."</blockquote>
+          <div class="tauth">
+            <div class="av ac">HS</div>
+            <div>
+              <strong>Harsha Shah</strong>
+              <div class="tauth-meta"><span class="rev-count">3 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Had a consultation at this clinic. Dr Navin seems to be very knowledgeable and experienced,
+            especially with regards to braces treatment. Would highly recommend him for any dental treatment."
+          </blockquote>
+          <div class="tauth">
+            <div class="av at">SS</div>
+            <div>
+              <strong>Siddhesh Sawe</strong>
+              <div class="tauth-meta"><span class="rev-count">3 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Took my sister here for orthodontic consultation. Everything was explained very nicely and Dr
+            Navin made her feel very comfortable about the idea of getting braces done."</blockquote>
+          <div class="tauth">
+            <div class="av ap">AJ</div>
+            <div>
+              <strong>Anchal Jain</strong>
+              <div class="tauth-meta"><span class="rev-count">7 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem"><button class="btn-primary" onclick="nav('reviews')">Read All
+          Reviews →</button></div>
+    </section>
+
+    <!-- ═══ Map & Book CTA ═══ -->
+    <section class="section" style="padding-bottom:0">
+      <div class="slabel">Find Us</div>
+      <h2 class="stitle">Visit Our Clinic</h2>
+    </section>
+    <div class="map-cta-section">
+      <div class="map-cta-grid">
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.0!2d73.1631!3d19.2183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7bf5a0b6f6c93%3A0x2e40e0f63a1c8b00!2sNehru%20Chowk%2C%20Ulhasnagar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a href="https://maps.google.com/?q=Dr+Navin+Orthodontic+Dental+Clinic+Nehru+Chowk+Nanikram+Complex+Aman+Takies+Road+Ulhasnagar"
+            target="_blank" class="map-overlay-btn">
+            📍 Open in Google Maps
+          </a>
+        </div>
+        <div class="cta-contact-card reveal">
+          <div class="cta-label">Book Appointment</div>
+          <h3>Ready to Transform Your Smile?</h3>
+          <p class="cta-sub">Choose your preferred way to reach us. We'll confirm your appointment within minutes.</p>
+          <div class="cta-btns-stack">
+            <a href="https://wa.me/918668438710?text=Hi%20Dr.%20Navin%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20your%20clinic."
+              target="_blank" class="cta-btn-wa">
+              <div class="cta-btn-icon">💬</div>
+              <div class="cta-btn-text">
+                Book via WhatsApp
+                <span>Chat with us instantly</span>
+              </div>
+            </a>
+            <a href="tel:08668438710" class="cta-btn-phone">
+              <div class="cta-btn-icon">📞</div>
+              <div class="cta-btn-text">
+                Call 08668438710
+                <span>Speak to us directly</span>
+              </div>
+            </a>
+          </div>
+          <div class="cta-hours-badge">
+            <div class="pulse-dot"></div>
+            Mon – Sun · 6:00 PM – 10:00 PM
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SERVICES ══ -->
+  <div id="pg-services" class="page">
+    <div class="page-banner">
+      <div class="bc">Dr.Navin → Services</div>
+      <h1>Our <span>Services</span></h1>
+      <p>From orthodontics and braces to smile makeovers — every treatment delivered with precision and a personal
+        touch.</p>
+    </div>
+    <section class="section">
+      <div class="svc-full-grid">
+        <div class="svc-card cc reveal">
+          <div class="svc-img-wrap"><img
+              src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80"
+              alt="General Dentistry"></div>
+          <div class="svc-icon ic">🦷</div>
+          <h3>General Dentistry</h3>
+          <p>Comprehensive checkups, professional cleanings and preventive care all year long.</p>
+          <ul class="svc-ul">
+            <li>Full mouth examination</li>
+            <li>Professional scaling & polishing</li>
+            <li>X-rays & digital imaging</li>
+            <li>Cavity detection & fillings</li>
+          </ul>
+        </div>
+        <div class="svc-card ct reveal">
+          <div class="svc-img-wrap"><img
+              src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80"
+              alt="Clear Aligners / Invisalign"></div>
+          <div class="svc-icon it">✨</div>
+          <h3>Clear Aligners / Invisalign</h3>
+          <p>Virtually invisible, removable aligners that straighten teeth discreetly and comfortably.</p>
+          <ul class="svc-ul">
+            <li>Invisalign-certified provider</li>
+            <li>Custom-moulded aligner trays</li>
+            <li>For teens &amp; adults</li>
+            <li>Minimal lifestyle disruption</li>
+          </ul>
+        </div>
+        <div class="svc-card ca reveal">
+          <div class="svc-img-wrap"><img
+              src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80"
+              alt="Smile Makeover"></div>
+          <div class="svc-icon ia">😁</div>
+          <h3>Smile Makeover</h3>
+          <p>A customised combination of veneers, bonding and contouring around your facial aesthetics.</p>
+          <ul class="svc-ul">
+            <li>Porcelain & composite veneers</li>
+            <li>Tooth reshaping & contouring</li>
+            <li>Digital smile preview</li>
+            <li>Gum line correction</li>
+          </ul>
+        </div>
+        <div class="svc-card cp reveal">
+          <div class="svc-img-wrap"><img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80"
+              alt="Orthodontics"></div>
+          <div class="svc-icon ip">🔧</div>
+          <h3>Orthodontics</h3>
+          <p>Straighten teeth comfortably at any age with our range of discreet orthodontic options.</p>
+          <ul class="svc-ul">
+            <li>Clear aligners (Invisalign-style)</li>
+            <li>Metal & ceramic braces</li>
+            <li>Retainers & post-treatment care</li>
+            <li>Teen & adult programmes</li>
+          </ul>
+        </div>
+        <div class="svc-card cpk reveal">
+          <div class="svc-img-wrap"><img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80"
+              alt="Dental Implants"></div>
+          <div class="svc-icon ipk">🛡️</div>
+          <h3>Dental Implants</h3>
+          <p>Permanent titanium implants that look, feel and function exactly like natural teeth — for life.</p>
+          <ul class="svc-ul">
+            <li>Single & full-arch implants</li>
+            <li>3D CT scanning & planning</li>
+            <li>Bone grafting if required</li>
+            <li>Lifetime warranty on implants</li>
+          </ul>
+        </div>
+        <div class="svc-card cb reveal">
+          <div class="svc-img-wrap"><img
+              src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=600&q=80"
+              alt="Pediatric Dentistry"></div>
+          <div class="svc-icon ib">👶</div>
+          <h3>Pediatric Dentistry</h3>
+          <p>Gentle, fun and specialised care for children from age 1 through the teenage years.</p>
+          <ul class="svc-ul">
+            <li>First dental visit guidance</li>
+            <li>Fluoride & sealant treatments</li>
+            <li>Habit counselling</li>
+            <li>Child-friendly environment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="svc-cta reveal">
+      <div>
+        <h3>Not sure which treatment you need?</h3>
+        <p>Book a free consultation and our experts will guide you to the right option.</p>
+      </div>
+      <button class="btn-white" onclick="nav('book')">💬 Book Free Consult</button>
+    </div>
+  </div>
+
+  <!-- ══ TEAM ══ -->
+  <div id="pg-team" class="page">
+    <div class="page-banner">
+      <div class="bc">Dr.Navin → Our Team</div>
+      <h1>Meet Our <span>Experts</span></h1>
+      <p>Led by Dr. Navin Wadhwani, a specialist orthodontist committed to transforming smiles with precision and
+        personalised care.</p>
+    </div>
+    <section class="section">
+      <div class="team-grid2">
+        <div class="tm-card reveal">
+          <div class="tm-av" style="background:var(--coral-light);color:#993C1D">ND</div>
+          <div>
+            <h3>Dr. Navin Wadhwani</h3>
+            <div class="tm-role">Lead Orthodontist & Clinic Director</div>
+            <div class="tm-badge" style="background:var(--coral-light);color:#993C1D">Specialist Orthodontist</div>
+            <div class="tm-bio">Dr. Navin Wadhwani is a specialist orthodontist with advanced expertise in braces and
+              clear aligners including Invisalign. He provides customised orthodontic solutions for children, teens and
+              adults — focusing on innovative, personalised treatment plans.</div>
+            <div class="tm-tags"><span class="tm-tag">Braces</span><span class="tm-tag">Clear Aligners</span><span
+                class="tm-tag">Invisalign</span></div>
+          </div>
+        </div>
+        <div class="tm-card reveal">
+          <div class="tm-av" style="background:var(--teal-light);color:var(--teal-dark)">OT</div>
+          <div>
+            <h3>Orthodontic Team</h3>
+            <div class="tm-role">Supporting Orthodontic Staff</div>
+            <div class="tm-badge" style="background:var(--teal-light);color:var(--teal-dark)">Trained Professionals
+            </div>
+            <div class="tm-bio">Our trained orthodontic support team assists Dr. Navin in delivering precise,
+              comfortable treatment. Each member is dedicated to making your clinic experience smooth and welcoming.
+            </div>
+            <div class="tm-tags"><span class="tm-tag">Patient Care</span><span class="tm-tag">Orthodontic
+                Assist</span><span class="tm-tag">Treatment Support</span></div>
+          </div>
+        </div>
+        <div class="tm-card reveal">
+          <div class="tm-av" style="background:var(--purple-light);color:#3C3489">SM</div>
+          <div>
+            <h3>Smile Makeover Specialists</h3>
+            <div class="tm-role">Aesthetic &amp; Restorative Care</div>
+            <div class="tm-badge" style="background:var(--purple-light);color:#3C3489">Advanced Training</div>
+            <div class="tm-bio">Our clinic offers comprehensive smile makeover services including restoration
+              aesthetics, dental examinations and jaw orthopedics — tailored to each patient's unique smile goals.</div>
+            <div class="tm-tags"><span class="tm-tag">Smile Makeover</span><span class="tm-tag">Restoration</span><span
+                class="tm-tag">Jaw Orthopedics</span></div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ REVIEWS ══ -->
+  <div id="pg-reviews" class="page">
+    <div class="page-banner">
+      <div class="bc">Dr.Navin → Reviews</div>
+      <h1>What Our <span>Patients</span> Say</h1>
+      <p>Real stories from real patients. We let our work speak for itself.</p>
+    </div>
+    <div class="rev-summary">
+      <div class="rat-big">
+        <div class="num">4.9</div>
+        <div class="strs">★★★★★</div>
+        <div class="cnt">Based on 1,240+ reviews</div>
+      </div>
+      <div>
+        <div class="bar-rows">
+          <div class="bar-row"><span class="lbl">5</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:88%"></div>
+            </div><span class="pct">88%</span>
+          </div>
+          <div class="bar-row"><span class="lbl">4</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:9%"></div>
+            </div><span class="pct">9%</span>
+          </div>
+          <div class="bar-row"><span class="lbl">3</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:2%"></div>
+            </div><span class="pct">2%</span>
+          </div>
+          <div class="bar-row"><span class="lbl">2</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:1%"></div>
+            </div><span class="pct">1%</span>
+          </div>
+          <div class="bar-row"><span class="lbl">1</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:0%"></div>
+            </div><span class="pct">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="rev-grid">
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"I had an exceptional experience with Dr. Navin as my dentist. His extensive experience and
+            in-depth knowledge of dentistry are truly remarkable. He takes the time to explain every detail with great
+            clarity, ensuring that his patients feel comfortable and well-informed about their treatment
+            options.<br><br>Dr. Navin's professionalism and expertise shine through in the way he executes each
+            procedure with precision and care. His approach combines both skill and compassion, which makes the entire
+            dental experience smooth and stress-free.<br><br>I highly recommend Dr. Navin to anyone looking for a
+            skilled and reliable dentist. His commitment to providing the best care is truly commendable."</blockquote>
+          <div class="tauth">
+            <div class="av ac">HS</div>
+            <div>
+              <strong>Harsha Shah</strong>
+              <div class="tauth-meta"><span class="rev-count">3 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Had a consultation at this clinic. Dr Navin seems to be very knowledgeable and experienced,
+            especially with regards to braces treatment. Would highly recommend him for any dental treatment."
+          </blockquote>
+          <div class="tauth">
+            <div class="av at">SS</div>
+            <div>
+              <strong>Siddhesh Sawe</strong>
+              <div class="tauth-meta"><span class="rev-count">3 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Took my sister here for orthodontic consultation. Everything was explained very nicely and Dr
+            Navin made her feel very comfortable about the idea of getting braces done. He provided us with all the
+            options and was well informed. Had a great experience."</blockquote>
+          <div class="tauth">
+            <div class="av ap">AJ</div>
+            <div>
+              <strong>Anchal Jain</strong>
+              <div class="tauth-meta"><span class="rev-count">7 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Without question a wonderful experience that resonates patient care! Dr Navin is experienced and
+            knowledgeable, highly recommended for your dental needs!"</blockquote>
+          <div class="tauth">
+            <div class="av aa">RC</div>
+            <div>
+              <strong>Rhujuta Chaudhari</strong>
+              <div class="tauth-meta"><span class="rev-count">6 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Best orthodentist treatment.. Thank you sir🙏🙏🙏🙏 …"</blockquote>
+          <div class="tauth">
+            <div class="av ab">KJ</div>
+            <div>
+              <strong>Kishor Jamnik</strong>
+              <div class="tauth-meta"><span class="rev-count">3 reviews</span><span class="rev-dot"></span><span
+                  class="rev-time">7 months ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Highly recommended for braces or any dental treatment, with Dr Navin you are in best hands
+            possible"</blockquote>
+          <div class="tauth">
+            <div class="av apk">HW</div>
+            <div>
+              <strong>Hitesh Wadhwani</strong>
+              <div class="tauth-meta"><span class="rev-count">3 reviews · 1 photo</span><span
+                  class="rev-dot"></span><span class="rev-time">a year ago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ BOOK ══ -->
+  <div id="pg-book" class="page">
+    <div class="page-banner">
+      <div class="bc">Dr.Navin → Book Now</div>
+      <h1>Book an <span>Appointment</span></h1>
+      <p>Fill in the form — we'll send your details to our WhatsApp and confirm your slot within 2 hours.</p>
+    </div>
+    <div class="book-layout">
+      <div class="book-info">
+        <h3>Clinic Information</h3>
+        <div class="info-r">
+          <div class="info-ico">📍</div>
+          <div><strong>Location</strong>
+            <p>Nehru Chowk, Nanikram Complex, 1D,<br>Aman Takies Road, Near Maharaja Apartment,<br>Ulhasnagar-2, Press
+              Bazar, Ulhasnagar,<br>Maharashtra 421002</p>
+          </div>
+        </div>
+        <div class="info-r">
+          <div class="info-ico">⏰</div>
+          <div><strong>Working Hours</strong>
+            <p>Mon – Sun: 6:00 PM – 10:00 PM<br>By Prior Appointment</p>
+          </div>
+        </div>
+        <div class="info-r">
+          <div class="info-ico">📞</div>
+          <div><strong>Call Us</strong>
+            <p><a href="tel:08668438710" style="color:var(--coral);text-decoration:none;font-weight:600">08668438710</a>
+            </p>
+          </div>
+        </div>
+
+
+        <div class="wa-info"><span style="font-size:1.5rem">💬</span>
+          <div><strong>WhatsApp Line</strong><span>Prior appointment required · Replies promptly</span></div>
+        </div>
+      </div>
+      <div class="book-form">
+        <h3>Request Your Appointment</h3>
+        <div class="fg">
+          <div class="fr2">
+            <div class="ff"><label>Full Name *</label><input type="text" id="f-name" placeholder="Anjali Sharma"></div>
+            <div class="ff"><label>Phone Number *</label><input type="tel" id="f-phone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+          <div class="ff"><label>Email Address</label><input type="email" id="f-email" placeholder="anjali@gmail.com">
+          </div>
+          <div class="fr2">
+            <div class="ff"><label>Preferred Date</label><input type="date" id="f-date"></div>
+            <div class="ff"><label>Preferred Time</label>
+              <select id="f-time">
+                <option>Evening (6:00–7:30pm)</option>
+                <option>Evening (7:30–9:00pm)</option>
+                <option>Evening (9:00–10:00pm)</option>
+              </select>
+            </div>
+          </div>
+          <div class="ff"><label>Service Required</label>
+            <select id="f-service">
+              <option>Orthodontic Consultation</option>
+              <option>Braces (Metal / Ceramic)</option>
+              <option>Clear Aligners / Invisalign</option>
+              <option>Damon System Braces</option>
+              <option>Smile Makeover</option>
+              <option>Dental Restoration</option>
+              <option>Jaw Orthopedics</option>
+              <option>Dental Examination</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="ff"><label>Doctor Preference (optional)</label>
+            <select id="f-doctor">
+              <option value="">No preference</option>
+              <option>Dr. Navin Wadhwani — Orthodontist</option>
+            </select>
+          </div>
+          <div class="ff"><label>Additional Notes</label><textarea id="f-msg"
+              placeholder="e.g. First visit, dental anxiety, specific concerns..."></textarea></div>
+          <button class="btn-wa" onclick="sendWA()"><span style="font-size:1.2rem">💬</span> Send Appointment via
+            WhatsApp</button>
+          <div class="wa-err" id="wa-err"></div>
+          <p style="font-size:0.77rem;color:var(--muted);text-align:center;margin-top:0.3rem">Tapping the button opens
+            WhatsApp with your details pre-filled. We confirm within 2 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <span class="logo" onclick="nav('home')">Bright<span>Smile</span></span>
+      <p>Expert orthodontic &amp; dental care with a personal touch. Serving Ulhasnagar with pride.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><button onclick="nav('services')">Orthodontic Consultation</button></li>
+        <li><button onclick="nav('services')">Clear Aligners</button></li>
+        <li><button onclick="nav('services')">Damon System Braces</button></li>
+        <li><button onclick="nav('services')">Jaw Orthopedics</button></li>
+        <li><button onclick="nav('services')">Dental Restoration</button></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Clinic</h4>
+      <ul>
+        <li><button onclick="nav('home')">About Us</button></li>
+        <li><button onclick="nav('team')">Our Team</button></li>
+        <li><button onclick="nav('reviews')">Patient Reviews</button></li>
+        <li><button onclick="nav('book')">Book Appointment</button></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><button
+            onclick="window.open('https://maps.google.com/?q=Dr+Navin+Orthodontic+Dental+Clinic+Nehru+Chowk+Nanikram+Complex+Aman+Takies+Road+Ulhasnagar','_blank')">📍
+            Nehru Chowk, Ulhasnagar</button></li>
+        <li><button onclick="window.open('tel:08668438710')">📞 08668438710</button></li>
+
+        <li><button>⏰ Mon–Sun: 6:00pm – 10pm</button></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="foot-btm">© 2024 Dr. Navin's Orthodontic & Dental Clinic. All rights reserved. Made with ❤️ in Nagpur.
+  </div>
+
+  <script>
+    const PAGES = ['home', 'services', 'team', 'reviews', 'book'];
+
+    function nav(page) {
+      PAGES.forEach(p => {
+        document.getElementById('pg-' + p).classList.remove('active');
+        const b = document.getElementById('nb-' + p);
+        if (b) b.classList.remove('active-nav');
+      });
+      document.getElementById('pg-' + page).classList.add('active');
+      const nb = document.getElementById('nb-' + page);
+      if (nb) nb.classList.add('active-nav');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(initReveals, 50);
+    }
+
+    function initReveals() {
+      const els = document.querySelectorAll('#pg-' + currentPage() + ' .reveal:not(.visible)');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 70); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.10 });
+      els.forEach(r => obs.observe(r));
+    }
+
+    function currentPage() {
+      return PAGES.find(p => document.getElementById('pg-' + p).classList.contains('active')) || 'home';
+    }
+
+    function sendWA() {
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const date = document.getElementById('f-date').value;
+      const time = document.getElementById('f-time').value;
+      const service = document.getElementById('f-service').value;
+      const doctor = document.getElementById('f-doctor').value;
+      const extra = document.getElementById('f-msg').value.trim();
+      const errBox = document.getElementById('wa-err');
+      if (!name || !phone) { errBox.textContent = '⚠️ Please enter your name and phone number before sending.'; errBox.style.display = 'block'; return; }
+      errBox.style.display = 'none';
+      const dateStr = date ? new Date(date).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'To be confirmed';
+      const lines = ['🦷 *New Appointment Request — Dr. Navin\'s Orthodontic & Dental Clinic*', '', `👤 *Name:* ${name}`, `📞 *Phone:* ${phone}`];
+      if (email) lines.push(`✉️ *Email:* ${email}`);
+      lines.push(`🗓️ *Date:* ${dateStr}`, `⏰ *Time:* ${time}`, `🔧 *Service:* ${service}`);
+      if (doctor) lines.push(`👩‍⚕️ *Doctor Pref:* ${doctor}`);
+      if (extra) lines.push(`💬 *Note:* ${extra}`);
+      lines.push('', '_Sent via Dr. Navin website booking form_');
+      const clinicNumber = '918668438710';
+      window.open(`https://wa.me/${clinicNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+    }
+
+    nav('home');
+
+    /* ═══ Custom Cursor Logic ═══ */
+    (function () {
+      // Create cursor dot
+      const dot = document.createElement('div');
+      dot.classList.add('cursor-dot', 'hidden');
+      document.body.appendChild(dot);
+
+      let mx = -100, my = -100, dx = -100, dy = -100;
+      let rafId;
+
+      // Smooth follow with lerp
+      function animate() {
+        dx += (mx - dx) * 0.18;
+        dy += (my - dy) * 0.18;
+        dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%,-50%)`;
+        rafId = requestAnimationFrame(animate);
+      }
+      animate();
+
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.classList.remove('hidden');
+      });
+      document.addEventListener('mouseleave', () => dot.classList.add('hidden'));
+      document.addEventListener('mouseenter', () => dot.classList.remove('hidden'));
+
+      // Color map for element classes
+      const colorMap = {
+        'cc': { bg: 'var(--coral)', fill: 'rgba(216,90,48,0.10)', glow: 'rgba(216,90,48,0.55)' },
+        'ct': { bg: 'var(--teal)', fill: 'rgba(29,158,117,0.10)', glow: 'rgba(29,158,117,0.55)' },
+        'ca': { bg: 'var(--amber)', fill: 'rgba(239,159,39,0.10)', glow: 'rgba(239,159,39,0.55)' },
+        'cp': { bg: 'var(--purple)', fill: 'rgba(83,74,183,0.10)', glow: 'rgba(83,74,183,0.55)' },
+        'cpk': { bg: 'var(--pink)', fill: 'rgba(212,83,126,0.10)', glow: 'rgba(212,83,126,0.55)' },
+        'cb': { bg: 'var(--blue)', fill: 'rgba(55,138,221,0.10)', glow: 'rgba(55,138,221,0.55)' },
+      };
+
+      // Selectors for interactive elements
+      const hoverSelectors = [
+        '.h-svc', '.svc-card', '.tm-card', '.testi',
+        '.why-c', '.stat-item', '.badge-floating',
+        '.btn-primary', '.btn-secondary', '.btn-white', '.btn-wa',
+        '.nav-links button', '.svc-cta', '.hero-blob',
+        'footer ul li button', '.logo'
+      ].join(',');
+
+      // Attach cursor-target class to all hover targets
+      function tagTargets() {
+        document.querySelectorAll(hoverSelectors).forEach(el => {
+          if (!el.classList.contains('cursor-target')) el.classList.add('cursor-target');
+        });
+      }
+      tagTargets();
+      // Re-tag after page nav
+      const origNav = window.nav;
+      if (origNav) {
+        window.nav = function (page) {
+          origNav(page);
+          setTimeout(tagTargets, 100);
+        };
+      }
+
+      // Detect hover color from element classes
+      function getColorForEl(el) {
+        for (const cls of Object.keys(colorMap)) {
+          if (el.classList.contains(cls)) return colorMap[cls];
+        }
+        // Check if it's a button or CTA
+        if (el.classList.contains('btn-primary') || el.classList.contains('nav-cta') || el.classList.contains('btn-wa')) {
+          return { bg: 'var(--coral)', fill: 'rgba(216,90,48,0.10)', glow: 'rgba(216,90,48,0.55)' };
+        }
+        if (el.classList.contains('btn-white')) {
+          return { bg: 'var(--coral)', fill: 'rgba(216,90,48,0.08)', glow: 'rgba(216,90,48,0.45)' };
+        }
+        if (el.classList.contains('why-c')) {
+          return { bg: 'var(--amber)', fill: 'rgba(239,159,39,0.08)', glow: 'rgba(239,159,39,0.50)' };
+        }
+        if (el.classList.contains('hero-blob')) {
+          return { bg: 'var(--coral)', fill: 'rgba(216,90,48,0.06)', glow: 'rgba(216,90,48,0.50)' };
+        }
+        // Default orange
+        return { bg: '#2575C0', fill: 'rgba(37,117,192,0.08)', glow: 'rgba(37,117,192,0.45)' };
+      }
+
+      // Hover listeners using event delegation
+      document.addEventListener('mouseover', e => {
+        const target = e.target.closest(hoverSelectors);
+        if (target) {
+          const col = getColorForEl(target);
+          dot.style.background = col.bg;
+          dot.style.setProperty('--cursor-glow', col.glow);
+          dot.classList.add('hovering');
+          target.style.setProperty('--hover-fill', col.fill);
+          target.classList.add('cursor-active');
+        }
+      });
+      document.addEventListener('mouseout', e => {
+        const target = e.target.closest(hoverSelectors);
+        if (target) {
+          dot.style.background = '#2575C0';
+          dot.style.setProperty('--cursor-glow', 'rgba(37,117,192,0.45)');
+          dot.classList.remove('hovering');
+          target.classList.remove('cursor-active');
+        }
+      });
+
+      // Click ripple effect
+      document.addEventListener('mousedown', () => {
+        dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%,-50%) scale(0.7)`;
+      });
+      document.addEventListener('mouseup', () => {
+        dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%,-50%) scale(1)`;
+      });
+    })();
+  </script>
+</body>
+
+</html>
